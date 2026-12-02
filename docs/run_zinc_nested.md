@@ -1,8 +1,8 @@
 # Nested ZINC training datasets (2M / 10M / 50M)
 
 The paper workflow builds nested **2M**, **10M**, and **50M** training populations such that
-`2M вЉ‚ 10M вЉ‚ 50M`. All three exports share the exact same **100k random-validation**,
-**100k random-test**, and **~100k scaffold-test** cohorts (whole nonempty BemisвЂ“Murcko
+`2M ⊂ 10M ⊂ 50M`. All three exports share the exact same **100k random-validation**,
+**100k random-test**, and **~100k scaffold-test** cohorts (whole nonempty Bemis–Murcko
 scaffold groups reserved for `test_scaffold`). Random validation is used for MANGO model
 selection.
 
@@ -56,7 +56,7 @@ Set `CUMAR_OUTPUT_BASE` (default: `outputs`) if you store run directories elsewh
 
 Parent validation verifies minimum training pool capacity, exact random holdout counts,
 unique molecule IDs / InChIKeys / canonical SMILES, surviving ZINC provenance, and zero
-BemisвЂ“Murcko scaffold overlap between `test_scaffold` and all other splits. The nested
-export runner verifies exact 2M / 10M / 50M training counts, containment (`2M вЉ‚ 10M вЉ‚ 50M`),
+Bemis–Murcko scaffold overlap between `test_scaffold` and all other splits. The nested
+export runner verifies exact 2M / 10M / 50M training counts, containment (`2M ⊂ 10M ⊂ 50M`),
 identical holdout checksums across all three sizes, and writes
 `outputs/scaling_zinc_50m/comparison_manifest.json` upon completion.

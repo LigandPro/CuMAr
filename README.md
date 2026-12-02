@@ -2,21 +2,21 @@
 
 # CuMAr
 
-**Cu**rated **M**olecular **Ar**rays вЂ” reproducible dataset curation for [MANGO](https://github.com/LigandPro/MANGO) molecular priors
+**Cu**rated **M**olecular **Ar**rays — reproducible dataset curation for [MANGO](https://github.com/LigandPro/MANGO) molecular priors
 
-[![Python 3.12вЂ“3.13](https://img.shields.io/badge/python-3.12%E2%80%933.13-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![Python 3.12–3.13](https://img.shields.io/badge/python-3.12%E2%80%933.13-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![RDKit](https://img.shields.io/badge/RDKit-2026.3%2B-1E88E5?style=flat-square)](pyproject.toml)
 [![DuckDB](https://img.shields.io/badge/DuckDB-1.5%2B-FFF000?style=flat-square&logo=duckdb&logoColor=black)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![LigandPro](https://img.shields.io/badge/LigandPro-ligandpro.ru%2Fen-0A66C2?style=flat-square)](https://ligandpro.ru/en)
 
-[Install](#install) В· [Quickstart](#quickstart-bundled-smoke-run) В· [Data Sources](#paper-data-sources) В· [Paper Workflow](#paper-nested-corpus-workflow-2m--10m--50m) В· [Docs](#documentation) В· [Citation](#citation)
+[Install](#install) · [Quickstart](#quickstart-bundled-smoke-run) · [Data Sources](#paper-data-sources) · [Paper Workflow](#paper-nested-corpus-workflow-2m--10m--50m) · [Docs](#documentation) · [Citation](#citation)
 
 </div>
 
 ---
 
-**CuMAr** is the controlled data-curation pipeline behind [MANGO](https://github.com/LigandPro/MANGO), developed at [LigandPro](https://ligandpro.ru/en). It ingests heterogeneous molecular collections, standardizes structures with RDKit, performs partitioned global deduplication by InChIKey, annotates descriptors and structural alerts, applies configurable filters and source/scaffold sampling controls, creates leakage-aware random and BemisвЂ“Murcko scaffold splits, and exports MANGO-ready SMILES files with auditable Markdown/HTML reports.
+**CuMAr** is the controlled data-curation pipeline behind [MANGO](https://github.com/LigandPro/MANGO), developed at [LigandPro](https://ligandpro.ru/en). It ingests heterogeneous molecular collections, standardizes structures with RDKit, performs partitioned global deduplication by InChIKey, annotates descriptors and structural alerts, applies configurable filters and source/scaffold sampling controls, creates leakage-aware random and Bemis–Murcko scaffold splits, and exports MANGO-ready SMILES files with auditable Markdown/HTML reports.
 
 ```mermaid
 flowchart LR
@@ -76,14 +76,14 @@ The MANGO manuscript constructs its nested CuMAr corpora from six sources. **Fiv
 
 ## Paper nested corpus workflow (2M / 10M / 50M)
 
-To reproduce the nested 2M вЉ‚ 10M вЉ‚ 50M training populations with shared random-validation, random-test, and scaffold-test cohorts:
+To reproduce the nested 2M ⊂ 10M ⊂ 50M training populations with shared random-validation, random-test, and scaffold-test cohorts:
 
 1. **Sample the deterministic ~9% ZINC15 Clean Leads subset (~31M records):** edit `input_path` in [`configs/zinc_subset_31m.yaml`](configs/zinc_subset_31m.yaml) and run:
    ```bash
    uv run cumar zinc-subset --config configs/zinc_subset_31m.yaml
    ```
 2. **Build the 51M parent corpus:** set your local dataset directories in [`configs/pipeline_zinc_parent_51m.yaml`](configs/pipeline_zinc_parent_51m.yaml) and run `cumar run` (or submit via [`scripts/run_cumar_slurm.sh`](scripts/run_cumar_slurm.sh)).
-3. **Export nested 2M, 10M, and 50M training splits:** run [`scripts/run_cumar_nested_subsets.py`](scripts/run_cumar_nested_subsets.py) with [`configs/nested_subsets_zinc_50m.yaml`](configs/nested_subsets_zinc_50m.yaml), or orchestrate steps 2вЂ“3 with [`scripts/run_zinc_nested_workflow.py`](scripts/run_zinc_nested_workflow.py) / [`scripts/run_zinc_nested_slurm.sh`](scripts/run_zinc_nested_slurm.sh).
+3. **Export nested 2M, 10M, and 50M training splits:** run [`scripts/run_cumar_nested_subsets.py`](scripts/run_cumar_nested_subsets.py) with [`configs/nested_subsets_zinc_50m.yaml`](configs/nested_subsets_zinc_50m.yaml), or orchestrate steps 2–3 with [`scripts/run_zinc_nested_workflow.py`](scripts/run_zinc_nested_workflow.py) / [`scripts/run_zinc_nested_slurm.sh`](scripts/run_zinc_nested_slurm.sh).
 
 See [ZINC integration](docs/zinc_integration.md) and [ZINC nested workflow](docs/run_zinc_nested.md) for full details.
 
@@ -95,7 +95,7 @@ See [ZINC integration](docs/zinc_integration.md) and [ZINC nested workflow](docs
 | Physicochemical descriptors & rules | [Descriptors](docs/pipeline_descriptors.md) |
 | ZINC15 Clean Leads streaming & subsetting | [ZINC integration](docs/zinc_integration.md) |
 | Nested 2M / 10M / 50M export workflow | [ZINC nested workflow](docs/run_zinc_nested.md) |
-| Per-stage references | [Preflight](docs/pipeline_stage_preflight.md) В· [Ingest](docs/pipeline_stage_ingest.md) В· [Standardize](docs/pipeline_stage_standardize.md) В· [Deduplicate](docs/pipeline_stage_deduplicate.md) В· [Annotate](docs/pipeline_stage_annotate.md) В· [Curate](docs/pipeline_stage_curate.md) В· [Split](docs/pipeline_stage_split.md) В· [Export](docs/pipeline_stage_export.md) В· [Report](docs/pipeline_stage_report.md) |
+| Per-stage references | [Preflight](docs/pipeline_stage_preflight.md) · [Ingest](docs/pipeline_stage_ingest.md) · [Standardize](docs/pipeline_stage_standardize.md) · [Deduplicate](docs/pipeline_stage_deduplicate.md) · [Annotate](docs/pipeline_stage_annotate.md) · [Curate](docs/pipeline_stage_curate.md) · [Split](docs/pipeline_stage_split.md) · [Export](docs/pipeline_stage_export.md) · [Report](docs/pipeline_stage_report.md) |
 
 ## Curated datasets and MANGO weights
 
