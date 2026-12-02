@@ -1,0 +1,17 @@
+CuMAr — Third-Party Software and Data Notices
+
+CuMAr itself is released under the MIT License (see LICENSE).
+
+Bundled Structural-Alert SMARTS Table (`src/cumar/data/all_smarts.csv`):
+- Compiled from Datamol / medchem structural alert collections
+  (https://github.com/datamol-io/medchem, https://github.com/datamol-io/datamol,
+  Apache-2.0 License), aggregating published medicinal-chemistry SMARTS rule sets
+  (including PAINS, Glaxo, SureChEMBL, NIBR, Dundee, BMS, MLSMR, Inpharmatica,
+  LINT, Alarm-NMR, and literature toxicophore/genotoxicity filters; e.g., Baell &
+  Holloway, J. Med. Chem. 2010; Hann et al., J. Chem. Inf. Comput. Sci. 1999;
+  Brenk et al., ChemMedChem 2008).
+
+Key runtime libraries used by CuMAr:
+- RDKit (BSD-3-Clause License): https://www.rdkit.org/
+- DuckDB (MIT License): https://duckdb.org/
+- Apache Arrow / PyArrow (Apache-2.0 License): https://arrow.apache.org/

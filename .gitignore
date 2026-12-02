@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[codz]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+/outputs/
+/artifacts/
+/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.ckpt
+*.log

@@ -1,0 +1,13 @@
+# Deterministic ~9% streaming subset of ZINC15 Clean Leads (~31M records).
+# Replace path/to/... with your local ZINC15 Clean Leads directory.
+input_path: path/to/datasets/zinc_CleanLeads/
+output_dir: outputs/zinc_subsets_31m
+fractions:
+  31m: 0.09
+seed: 42
+chunk_size: 100000
+workers: 4
+resume: true
+log_dir: outputs/zinc_subsets_31m_run
+log_interval_seconds: 30
+estimated_records: 344554485

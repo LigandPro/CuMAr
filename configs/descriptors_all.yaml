@@ -1,0 +1,129 @@
+descriptors:
+  molecular_weight:
+    enabled: true
+    lower: 100.0
+    upper: 700.0
+  heavy_atom_count:
+    enabled: true
+    lower: 10
+    upper: 60
+  logp:
+    enabled: true
+    lower: -3.0
+    upper: 8.0
+  tpsa:
+    enabled: true
+    lower: 3.0
+    upper: 170.0
+  hbd:
+    enabled: true
+    lower: 0
+    upper: 5
+  hba:
+    enabled: true
+    lower: 0
+    upper: 12
+  rotatable_bonds:
+    enabled: true
+    lower: 0
+    upper: 14
+  ring_count:
+    enabled: true
+    lower: 0
+    upper: 10
+  aromatic_ring_count:
+    enabled: true
+    lower: 0
+    upper: 8
+  fraction_csp3:
+    enabled: true
+    lower: 0.0
+    upper: 1.0
+  formal_charge:
+    enabled: true
+    lower: 0
+    upper: 0
+  sa_score:
+    enabled: true
+    lower: 0.0
+    upper: 7.0
+  qed:
+    enabled: true
+    lower: 0.0
+    upper: 1.0
+  molar_refractivity:
+    enabled: true
+    lower: null
+    upper: null
+  heteroatom_count:
+    enabled: true
+    lower: 1
+    upper: 20
+  carbon_count:
+    enabled: false
+    lower: null
+    upper: null
+  nitrogen_count:
+    enabled: true
+    lower: 0
+    upper: 15
+  oxygen_count:
+    enabled: true
+    lower: null
+    upper: null
+  sulfur_count:
+    enabled: true
+    lower: null
+    upper: null
+  halogen_count:
+    enabled: true
+    lower: null
+    upper: null
+  aliphatic_ring_count:
+    enabled: true
+    lower: null
+    upper: null
+  saturated_ring_count:
+    enabled: true
+    lower: null
+    upper: null
+  heterocycle_count:
+    enabled: true
+    lower: null
+    upper: null
+  aromatic_heterocycle_count:
+    enabled: true
+    lower: null
+    upper: null
+  saturated_heterocycle_count:
+    enabled: true
+    lower: null
+    upper: null
+  bridgehead_atom_count:
+    enabled: true
+    lower: null
+    upper: null
+  spiro_atom_count:
+    enabled: true
+    lower: null
+    upper: null
+  largest_ring_size:
+    enabled: true
+    lower: null
+    upper: null
+  macrocycle_count:
+    enabled: true
+    lower: null
+    upper: null
+  lipinski_violations:
+    enabled: true
+    lower: null
+    upper: null
+  veber_violations:
+    enabled: true
+    lower: null
+    upper: null
+  mce18:
+    enabled: true
+    lower: 1
+    upper: null

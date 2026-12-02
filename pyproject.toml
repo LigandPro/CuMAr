@@ -1,0 +1,63 @@
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["cumar"]
+
+[project]
+name = "cumar"
+version = "0.1.0"
+description = "Curated Molecular Arrays (CuMAr): reproducible molecular dataset curation for MANGO priors"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [
+    { name = "Pavel E. Gurevich", email = "p.gurevich@ligandpro.ru" },
+    { name = "Daniil D. Kholmanskikh" },
+    { name = "Mark Yu. Schneider" },
+    { name = "Darya A. Ryabchenko" },
+    { name = "Kseniia A. Fedisheva" },
+    { name = "Shamil D. Kadyrov" },
+    { name = "Ivan V. Oseledets" },
+    { name = "Sergey A. Nikolenko" },
+    { name = "Marina A. Pak" },
+]
+keywords = [
+    "molecular-curation",
+    "cheminformatics",
+    "drug-design",
+    "molecular-generation",
+    "rdkit",
+    "duckdb",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "duckdb>=1.5.2",
+    "pyarrow>=24.0.0",
+    "pyyaml>=6.0.3",
+    "rdkit>=2026.3.1",
+    "tqdm>=4.67.1",
+]
+
+[project.urls]
+Homepage = "https://ligandpro.ru/en"
+Repository = "https://github.com/LigandPro/CuMAr"
+Issues = "https://github.com/LigandPro/CuMAr/issues"
+
+[project.scripts]
+cumar = "cumar.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.15.12",
+]

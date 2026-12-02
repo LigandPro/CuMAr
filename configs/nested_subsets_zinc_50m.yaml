@@ -1,0 +1,19 @@
+# Derive nested 2M, 10M, and 50M training sets with shared random-validation,
+# random-test, and scaffold-test cohorts from outputs/zinc_parent_51m.
+parent_run: outputs/zinc_parent_51m
+output_root: outputs/scaling_zinc_50m
+seed: 42
+targets:
+  train_2m: 2000000
+  train_10m: 10000000
+  train_50m: 50000000
+execution:
+  resume: true
+  force: false
+  chunk_size: 100000
+  workers: 4
+  duckdb_threads: 4
+  duckdb_memory_limit: 64GB
+  scratch_dir: outputs/tmp/nested_zinc_50m
+  duckdb_temp_dir: outputs/tmp/nested_zinc_50m_duckdb
+  preflight_min_free_bytes: 100000000000

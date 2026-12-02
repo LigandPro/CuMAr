@@ -1,0 +1,131 @@
+# Paper 51M parent corpus configuration (6 sources: PubChem, ZINC15 Clean Leads,
+# MOSES, GuacaMol, ChemDiv, and MolExp). Replace path/to/datasets/... with local
+# dataset directories and run `cumar zinc-subset --config configs/zinc_subset_31m.yaml` first.
+run:
+  name: zinc_parent_51m
+  output_dir: outputs/zinc_parent_51m
+  seed: 42
+execution:
+  resume: true
+  force: false
+  chunk_size: 100000
+  batch_size: 1000
+  workers: 4
+  progress: true
+  scratch_dir: outputs/tmp/zinc_parent_51m
+  preflight_enabled: true
+  preflight_min_free_bytes: 500000000000
+  preflight_artifact_multiplier: 4.0
+  duckdb_temp_dir: outputs/tmp/zinc_parent_51m_duckdb
+  duckdb_memory_limit: 64GB
+  duckdb_threads: 4
+sources:
+- name: pubchem
+  path: path/to/datasets/pubchem/
+  format: smiles
+  enabled: true
+- name: zinc
+  path: outputs/zinc_subsets_31m/31m
+  format: parquet
+  enabled: true
+- name: moses
+  path: path/to/datasets/moses/
+  format: csv
+  enabled: true
+- name: guacamol
+  path: path/to/datasets/guacamol/
+  format: csv
+  enabled: true
+- name: chemdiv
+  path: path/to/datasets/chemdiv/
+  format: txt
+  enabled: true
+- name: molexp
+  path: path/to/datasets/molexp/
+  format: smiles
+  enabled: true
+standardization:
+  tautomer_canonicalization: false
+  keep_largest_fragment: true
+  neutralization: true
+filters:
+  allowed_elements:
+  - C
+  - H
+  - B
+  - N
+  - O
+  - F
+  - Si
+  - P
+  - S
+  - Cl
+  - Br
+  - I
+  - Se
+  remove_reactive_alerts: true
+  remove_unstable_groups: true
+  tag_pains: true
+  emit_alert_metadata: false
+  alert_rule_categories:
+    pains:
+    - PAINS
+    reactive:
+    - Glaxo:R*
+    toxicophore:
+    - Toxicophore
+    - Genotoxic-Carcinogenicity
+    unstable:
+    - Glaxo:I4
+    - Glaxo:I5
+    - Glaxo:I6
+    - Glaxo:I9
+    - Glaxo:I10
+    - Glaxo:I11
+    - Glaxo:I12
+    - Glaxo:I13
+    - Glaxo:I14
+    - Glaxo:I15
+    - Glaxo:I16
+descriptors:
+  rules_path: descriptors_all.yaml
+deduplication:
+  identity_key: inchikey
+  partitions: 512
+  target_records_per_partition: 500000
+  max_records_per_partition: 1000000
+  max_writer_buffered_rows: 5000000
+  partition_write_chunk_size: 100000
+  workers: 4
+  primary_source_priority:
+  - chembl
+  - zinc
+  - pubchem
+  - guacamol
+  - moses
+  - chemdiv
+  - molexp
+sampling:
+  target_size: 51000000
+  seed: 42
+  strict_source_shares: false
+  source_shares:
+    pubchem: 0.6
+    zinc: 0.25
+    guacamol: 0.05
+    moses: 0.05
+    chemdiv: 0.025
+    molexp: 0.025
+  scaffold_caps:
+    pubchem: 1500
+    zinc: 100
+splitting:
+  counts:
+    valid_random: 100000
+    test_random: 100000
+    test_scaffold: 100000
+reporting:
+  mode: quick
+  descriptor_sample_limit: 10000
+  quick_descriptor_records: 10000
+  scaffold_top_k: 100

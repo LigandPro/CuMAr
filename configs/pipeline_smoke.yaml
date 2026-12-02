@@ -1,0 +1,60 @@
+# Self-contained smoke test using bundled toy data in examples/smoke_data/.
+run:
+  name: smoke
+  output_dir: outputs/smoke
+  seed: 42
+
+execution:
+  resume: true
+  force: false
+  chunk_size: 50
+  batch_size: 25
+  workers: 1
+  mp_start_method: spawn
+  progress: true
+  preflight_min_free_bytes: 10000000
+
+sources:
+  - name: pubchem
+    path: examples/smoke_data/pubchem/
+    format: smiles
+    enabled: true
+    metadata:
+      max_records: 100
+  - name: moses
+    path: examples/smoke_data/moses/
+    format: csv
+    enabled: true
+    metadata:
+      max_records: 100
+
+standardization:
+  tautomer_canonicalization: false
+  keep_largest_fragment: true
+  neutralization: true
+
+filters:
+  allowed_elements: [C, H, B, N, O, F, Si, P, S, Cl, Br, I, Se]
+
+descriptors:
+  rules_path: descriptors_all.yaml
+
+deduplication:
+  identity_key: inchikey
+  primary_source_priority: [chembl, zinc, pubchem, guacamol, moses, chemdiv, molexp]
+
+sampling:
+  target_size: 80
+  seed: 42
+  source_shares:
+    pubchem: 0.6
+    moses: 0.4
+  scaffold_caps:
+    pubchem: 50
+    moses: 50
+
+splitting:
+  train: 0.8
+  valid_random: 0.1
+  valid_scaffold: 0.1
+  test: 0.0
