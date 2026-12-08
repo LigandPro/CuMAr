@@ -108,7 +108,7 @@ If you use CuMAr in your research, please cite the accompanying MANGO manuscript
 ```bibtex
 @misc{gurevich2026mango,
   title  = {MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization},
-  author = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Darya A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergey A. and Pak, Marina A.},
+  author = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Daria A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergei A. and Pak, Marina A.},
   year   = {2026},
   url    = {https://github.com/LigandPro/MANGO},
   note   = {Manuscript in preparation}

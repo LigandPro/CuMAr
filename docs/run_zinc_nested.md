@@ -37,9 +37,11 @@ Validate prerequisites and export the nested training sets with
 [`configs/nested_subsets_zinc_50m.yaml`](../configs/nested_subsets_zinc_50m.yaml):
 
 ```bash
-uv run python scripts/run_cumar_nested_subsets.py   --config configs/nested_subsets_zinc_50m.yaml --check-only
+uv run python scripts/run_cumar_nested_subsets.py \
+  --config configs/nested_subsets_zinc_50m.yaml --check-only
 
-uv run python scripts/run_cumar_nested_subsets.py   --config configs/nested_subsets_zinc_50m.yaml --local
+uv run python scripts/run_cumar_nested_subsets.py \
+  --config configs/nested_subsets_zinc_50m.yaml --local
 ```
 
 Alternatively, orchestrate parent execution, holdout validation, and nested export together

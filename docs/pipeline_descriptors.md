@@ -11,47 +11,49 @@ CuMAr uses descriptors for two different purposes:
 - **Metadata, reporting, and sampling:** descriptors that should usually be retained but
   not used as hard exclusion rules.
 
-The proposed intervals below are for the current CuMAr goal: a large pretraining dataset
-for a molecular Prior. They are intentionally broader than typical medicinal-chemistry
-lead-selection rules. "Normal interval" means a practical small-organic-molecule range
-where values are commonly interpretable, not a strict chemical limit.
+The intervals below reflect the active rule table in `configs/descriptors_all.yaml`,
+used by the paper and bundled pipeline configurations. If a configuration does not load an
+external descriptor YAML file, `cumar.config.default_descriptor_rules()` falls back to
+broader programmatic defaults (e.g., MW 100–800 Da, heavy atoms 5–80, formal charge -2 to +2).
+"Normal interval" means a practical small-organic-molecule range where values are commonly
+interpretable, not a strict chemical limit.
 
 ## Summary Table
 
-| Descriptor | Normal interval | Drug-like interval | CuMAr proposed interval |
+| Descriptor | Normal interval | Drug-like interval | `configs/descriptors_all.yaml` |
 |---|---:|---:|---:|
-| `molecular_weight` | 50-1000 Da | 150-500 Da, Lipinski upper 500 | 100-800 |
-| `heavy_atom_count` | 3-100 | 10-45 | 5-80 |
-| `logp` | -5 to 10 | -1 to 5, Lipinski upper 5 | -3 to 7 |
-| `tpsa` | 0-250 A^2 | 20-140 A^2 | 0-200 |
-| `hbd` | 0-10 | 0-5 | 0-8 |
-| `hba` | 0-20 | 0-10 | 0-15 |
-| `rotatable_bonds` | 0-30 | 0-10 | 0-20 |
-| `ring_count` | 0-12 | 1-5 | 0-20 |
-| `aromatic_ring_count` | 0-8 | 0-4 | 0-12 |
+| `molecular_weight` | 50-1000 Da | 150-500 Da, Lipinski upper 500 | 100-700 |
+| `heavy_atom_count` | 3-100 | 10-45 | 10-60 |
+| `logp` | -5 to 10 | -1 to 5, Lipinski upper 5 | -3 to 8 |
+| `tpsa` | 0-250 A^2 | 20-140 A^2 | 3-170 |
+| `hbd` | 0-10 | 0-5 | 0-5 |
+| `hba` | 0-20 | 0-10 | 0-12 |
+| `rotatable_bonds` | 0-30 | 0-10 | 0-14 |
+| `ring_count` | 0-12 | 1-5 | 0-10 |
+| `aromatic_ring_count` | 0-8 | 0-4 | 0-8 |
 | `fraction_csp3` | 0-1 | usually 0.2-0.8, task-dependent | 0-1 |
-| `formal_charge` | -3 to +3 | -1 to +1 | -2 to +2 |
-| `sa_score` | 1-10 | usually <=6, lower is easier | 0-10 |
+| `formal_charge` | -3 to +3 | -1 to +1 | 0 |
+| `sa_score` | 1-10 | usually <=6, lower is easier | 0-7 |
 | `qed` | 0-1 | often >=0.3-0.4 | 0-1 |
-| `molar_refractivity` | 10-250 | about 40-130 | Do not hard-filter by default |
-| `heteroatom_count` | 0-40 | 2-15 | Do not hard-filter by default |
-| `carbon_count` | 1-80 | 8-35 | Do not hard-filter by default |
-| `nitrogen_count` | 0-15 | 0-6 | Do not hard-filter by default |
-| `oxygen_count` | 0-20 | 0-8 | Do not hard-filter by default |
-| `sulfur_count` | 0-6 | 0-2 | Do not hard-filter by default |
-| `halogen_count` | 0-10 | 0-4 | Do not hard-filter by default |
-| `aliphatic_ring_count` | 0-8 | 0-3 | Do not hard-filter by default |
-| `saturated_ring_count` | 0-8 | 0-3 | Do not hard-filter by default |
-| `heterocycle_count` | 0-8 | 0-4 | Do not hard-filter by default |
-| `aromatic_heterocycle_count` | 0-6 | 0-3 | Do not hard-filter by default |
-| `saturated_heterocycle_count` | 0-6 | 0-2 | Do not hard-filter by default |
-| `bridgehead_atom_count` | 0-8 | 0-2 | Do not hard-filter by default |
-| `spiro_atom_count` | 0-4 | 0-1 | Do not hard-filter by default |
-| `largest_ring_size` | 0-18 | 5-7 for most rings; macrocycles are special | Do not hard-filter by default |
-| `macrocycle_count` | 0-3 | usually 0; macrocycle datasets differ | Do not hard-filter by default |
-| `lipinski_violations` | 0-4 | 0-1, sometimes 2 | Do not hard-filter by default |
-| `veber_violations` | 0-2 | 0 | Do not hard-filter by default |
-| `mce18` | task- and implementation-dependent | no universal cutoff | Do not hard-filter by default |
+| `molar_refractivity` | 10-250 | about 40-130 | Metadata only (unbounded) |
+| `heteroatom_count` | 0-40 | 2-15 | 1-20 |
+| `carbon_count` | 1-80 | 8-35 | Disabled (`enabled: false`) |
+| `nitrogen_count` | 0-15 | 0-6 | 0-15 |
+| `oxygen_count` | 0-20 | 0-8 | Metadata only (unbounded) |
+| `sulfur_count` | 0-6 | 0-2 | Metadata only (unbounded) |
+| `halogen_count` | 0-10 | 0-4 | Metadata only (unbounded) |
+| `aliphatic_ring_count` | 0-8 | 0-3 | Metadata only (unbounded) |
+| `saturated_ring_count` | 0-8 | 0-3 | Metadata only (unbounded) |
+| `heterocycle_count` | 0-8 | 0-4 | Metadata only (unbounded) |
+| `aromatic_heterocycle_count` | 0-6 | 0-3 | Metadata only (unbounded) |
+| `saturated_heterocycle_count` | 0-6 | 0-2 | Metadata only (unbounded) |
+| `bridgehead_atom_count` | 0-8 | 0-2 | Metadata only (unbounded) |
+| `spiro_atom_count` | 0-4 | 0-1 | Metadata only (unbounded) |
+| `largest_ring_size` | 0-18 | 5-7 for most rings; macrocycles are special | Metadata only (unbounded) |
+| `macrocycle_count` | 0-3 | usually 0; macrocycle datasets differ | Metadata only (unbounded) |
+| `lipinski_violations` | 0-4 | 0-1, sometimes 2 | Metadata only (unbounded) |
+| `veber_violations` | 0-2 | 0 | Metadata only (unbounded) |
+| `mce18` | task- and implementation-dependent | no universal cutoff | >= 1 (upper unbounded) |
 
 ## Size Descriptors
 
@@ -62,8 +64,8 @@ mass from the standardized structure and includes implicit hydrogens.
 
 Normal small-molecule values usually sit around 50-1000 Da. Classical oral drug-like
 space often uses 150-500 Da, with 500 Da as the Lipinski rule-of-five upper bound.
-CuMAr uses **100-800** to exclude fragments and very large structures without forcing
-the Prior dataset into only oral-drug space.
+`configs/descriptors_all.yaml` uses **100-700** to exclude small fragments and very large
+structures without restricting the Prior corpus to classical oral-drug space.
 
 ### `heavy_atom_count`
 
@@ -71,8 +73,9 @@ Heavy atom count is the number of non-hydrogen atoms. It is a robust size descri
 that is less sensitive than molecular weight to element identity.
 
 Normal values for this pipeline are roughly 3-100. Drug-like molecules commonly fall
-around 10-45 heavy atoms. CuMAr uses **5-80**, which keeps small training-valid molecules
-and larger pretraining examples while removing extreme structures.
+around 10-45 heavy atoms. `configs/descriptors_all.yaml` uses **10-60**, which keeps
+small training-valid molecules and larger pretraining examples while removing extreme
+structures.
 
 ## Physicochemical Descriptors
 
@@ -82,9 +85,9 @@ and larger pretraining examples while removing extreme structures.
 mean more hydrophobic molecules; very low values are highly polar or ionic.
 
 Normal interpretable values are roughly -5 to 10. Drug-like ranges are often -1 to 5,
-with Lipinski using 5 as an upper bound. CuMAr uses **-3 to 7** because a Prior-training
-corpus should include broader polarity and hydrophobicity than a final lead-selection
-set.
+with Lipinski using 5 as an upper bound. `configs/descriptors_all.yaml` uses **-3 to 8**
+because a Prior-training corpus should include broader polarity and hydrophobicity than a
+final lead-selection set.
 
 ### `tpsa`
 
@@ -92,25 +95,26 @@ Topological polar surface area estimates polar surface from fragment contributio
 reported in A^2. It is commonly used as a permeability and oral-availability proxy.
 
 Normal small-molecule values are about 0-250 A^2. Oral drug-like space often uses
-20-140 A^2, while CNS-oriented work is usually stricter. CuMAr uses **0-200** to remove
-very polar outliers but retain broad chemistry.
+20-140 A^2, while CNS-oriented work is usually stricter. `configs/descriptors_all.yaml`
+uses **3-170** to exclude completely apolar hydrocarbons and extreme polar outliers while
+retaining broad chemistry.
 
 ### `hbd`
 
 Hydrogen bond donor count is the number of donor groups recognized by RDKit Lipinski
 rules. It contributes to solubility, permeability, and target-binding patterns.
 
-Normal values are usually 0-10. Drug-like rules commonly use **0-5**. CuMAr uses **0-8**
-so that highly functionalized but still useful molecules are not removed too early.
+Normal values are usually 0-10. Drug-like rules commonly use **0-5**, which
+`configs/descriptors_all.yaml` adopts (**0-5**).
 
 ### `hba`
 
 Hydrogen bond acceptor count is the number of acceptor atoms/groups recognized by RDKit
 Lipinski rules.
 
-Normal values are usually 0-20. Drug-like rules commonly use **0-10**. CuMAr uses
-**0-15** to keep a broader pretraining distribution while excluding highly polar
-outliers.
+Normal values are usually 0-20. Drug-like rules commonly use **0-10**.
+`configs/descriptors_all.yaml` uses **0-12** to keep a broader pretraining distribution
+while excluding highly polar outliers.
 
 ### `qed`
 
@@ -139,8 +143,8 @@ Rotatable bond count estimates molecular flexibility. Very high flexibility can 
 oral bioavailability and increase conformational entropy costs.
 
 Normal values are roughly 0-30. Veber-style drug-like filtering often uses **0-10**.
-CuMAr uses **0-20** because the pretraining corpus can include more flexible molecules
-than final lead-like subsets.
+`configs/descriptors_all.yaml` uses **0-14** because the pretraining corpus can include
+more flexible molecules than final lead-like subsets.
 
 ### `veber_violations`
 
@@ -161,8 +165,8 @@ cyclic complexity but does not distinguish aromatic, aliphatic, fused, bridged, 
 macrocyclic systems.
 
 Normal small-molecule values are roughly 0-12. Drug-like molecules commonly contain
-1-5 rings. CuMAr uses **0-20** to remove extreme ring-rich structures without excluding
-natural-product-like and complex scaffold chemistry.
+1-5 rings. `configs/descriptors_all.yaml` uses **0-10** to remove extreme ring-rich
+structures while preserving complex scaffold chemistry.
 
 ### `aromatic_ring_count`
 
@@ -170,7 +174,8 @@ Aromatic ring count is the number of aromatic rings. It helps track aromaticity 
 flatness, both important for medicinal chemistry and dataset bias.
 
 Normal values are roughly 0-8. Many drug-like molecules have 0-4 aromatic rings.
-CuMAr uses **0-12**, which is broad and mainly removes extreme polyaromatic structures.
+`configs/descriptors_all.yaml` uses **0-8**, which mainly removes extreme polyaromatic
+structures.
 
 ### `fraction_csp3`
 
@@ -272,35 +277,35 @@ Formal charge is the sum of atom formal charges after standardization. It is use
 excluding extreme ionic structures and salts that survived cleanup.
 
 Normal values are roughly -3 to +3. Drug-like neutral or zwitterionic molecules often
-fall between -1 and +1. CuMAr uses **-2 to +2**, broad enough for ionizable chemistry
-while removing extreme charged structures.
+fall between -1 and +1. `configs/descriptors_all.yaml` enforces **0** (strictly neutral
+standardized molecules after salt removal and neutralization).
 
 ### `heteroatom_count`
 
 Heteroatom count is the number of non-carbon, non-hydrogen atoms. In the current allowed
 element set this mainly covers B, N, O, F, Si, P, S, Cl, Br, and I.
 
-Normal values are roughly 0-40; drug-like molecules often have 2-15. CuMAr should
-**not hard-filter by default** because this descriptor overlaps with size, HBA/HBD,
-TPSA, and halogen count. It is better used for stratified sampling and source-bias
-monitoring.
+Normal values are roughly 0-40; drug-like molecules often have 2-15.
+`configs/descriptors_all.yaml` uses **1-20** to ensure at least one heteroatom while
+excluding extreme heteroatom-dense structures.
 
 ### `carbon_count`
 
 Carbon count is the number of carbon atoms. It tracks hydrocarbon skeleton size and is
 closely related to molecular weight and heavy atom count.
 
-Normal values are roughly 1-80; drug-like molecules often have 8-35. CuMAr should
-**not hard-filter by default** because size bounds already control the main extremes.
+Normal values are roughly 1-80; drug-like molecules often have 8-35.
+`configs/descriptors_all.yaml` disables `carbon_count` (`enabled: false`) because
+molecular weight and heavy-atom bounds already control size extremes.
 
 ### `nitrogen_count`
 
 Nitrogen count tracks amines, amides, heteroaromatics, nitriles, and related groups.
 It is important for basicity, hydrogen bonding, and medicinal-chemistry patterns.
 
-Normal values are roughly 0-15; drug-like molecules often have 0-6. CuMAr should
-**not hard-filter by default**. Use it for distribution monitoring and optional
-sampling bins.
+Normal values are roughly 0-15; drug-like molecules often have 0-6.
+`configs/descriptors_all.yaml` uses **0-15** to exclude extreme poly-nitrogen outliers
+while retaining broad medicinal chemistry.
 
 ### `oxygen_count`
 
@@ -338,9 +343,8 @@ as proof of synthesizability.
 
 The usual interval is approximately **1-10**. Many purchasable or medicinal-chemistry
 molecules are below about 6, but natural products and complex scaffolds can be higher.
-CuMAr currently uses **0-10**, meaning the descriptor is recorded without narrowing the
-dataset. If a later run needs a true hard filter, use a conservative upper bound such as
-8 or 9 and check source-level loss before committing to it.
+`configs/descriptors_all.yaml` uses **0-7** to remove the most synthetically intractable
+outliers while retaining broad chemical diversity.
 
 ### `lipinski_violations`
 
@@ -363,8 +367,9 @@ and carbon saturation patterns, scaled by a topological index.
 
 MCE-18 does not have a universal "normal" or "drug-like" cutoff that is appropriate
 across all source mixtures. Values are implementation-dependent and should be compared
-within a fixed RDKit/CuMAr version. CuMAr should **not hard-filter by default** on MCE-18.
-Keep it for reporting, diversity monitoring, and future descriptor-stratified sampling.
+within a fixed RDKit/CuMAr version. `configs/descriptors_all.yaml` applies a minimal
+lower bound of **1** (`lower: 1`, `upper: null`) to filter out trivial zero-complexity
+structures while retaining all higher-complexity chemistry for reporting and analysis.
 
 ## Configuration Notes
 

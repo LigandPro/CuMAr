@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build"]
+requires = ["uv_build>=0.9,<0.13"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -7,20 +7,21 @@ module-name = ["cumar"]
 
 [project]
 name = "cumar"
-version = "0.1.0"
+version = "1.0.0"
 description = "Curated Molecular Arrays (CuMAr): reproducible molecular dataset curation for MANGO priors"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 authors = [
     { name = "Pavel E. Gurevich", email = "p.gurevich@ligandpro.ru" },
     { name = "Daniil D. Kholmanskikh" },
     { name = "Mark Yu. Schneider" },
-    { name = "Darya A. Ryabchenko" },
+    { name = "Daria A. Ryabchenko" },
     { name = "Kseniia A. Fedisheva" },
     { name = "Shamil D. Kadyrov" },
     { name = "Ivan V. Oseledets" },
-    { name = "Sergey A. Nikolenko" },
+    { name = "Sergei A. Nikolenko" },
     { name = "Marina A. Pak" },
 ]
 keywords = [
@@ -33,7 +34,6 @@ keywords = [
 ]
 classifiers = [
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

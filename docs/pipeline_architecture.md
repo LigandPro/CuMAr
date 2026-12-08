@@ -117,8 +117,12 @@ src/cumar/
   __init__.py
   cli.py
   config.py
-  schemas.py
+  execution.py
   logging.py
+  schemas.py
+
+  data/
+    all_smarts.csv
 
   io/
     __init__.py
@@ -149,9 +153,12 @@ src/cumar/
     __init__.py
     filters.py
     deduplicate.py
+    duckdb_utils.py
     provenance.py
     sampling.py
+    sampling_duckdb.py
     splitting.py
+    splitting_duckdb.py
 
   reports/
     __init__.py
@@ -164,6 +171,7 @@ src/cumar/
   pipelines/
     __init__.py
     _common.py
+    preflight.py
     ingest.py
     standardize.py
     deduplicate.py
@@ -172,6 +180,8 @@ src/cumar/
     split.py
     export.py
     full.py
+    zinc_subset.py
+    zinc_progress.py
 ```
 
 ## Module Responsibilities
