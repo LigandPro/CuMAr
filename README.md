@@ -9,6 +9,7 @@
 [![DuckDB](https://img.shields.io/badge/DuckDB-1.5%2B-FFF000?style=flat-square&logo=duckdb&logoColor=black)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Preprint: ChemRxiv](https://img.shields.io/badge/preprint-ChemRxiv-B31B1B?style=flat-square)](https://doi.org/10.26434/chemrxiv.15013432/v1)
+[![Weights: Zenodo](https://img.shields.io/badge/weights-Zenodo-024DAD?style=flat-square)](https://doi.org/10.5281/zenodo.25414407)
 [![LigandPro](https://img.shields.io/badge/LigandPro-ligandpro.ru%2Fen-0A66C2?style=flat-square)](https://ligandpro.ru/en)
 
 [Install](#install) · [Quickstart](#quickstart-bundled-smoke-run) · [Data Sources](#paper-data-sources) · [Paper Workflow](#paper-nested-corpus-workflow-2m--10m--50m) · [Docs](#documentation) · [Citation](#citation)
@@ -100,7 +101,9 @@ See [ZINC integration](docs/zinc_integration.md) and [ZINC nested workflow](docs
 
 ## Curated datasets and MANGO weights
 
-Pre-built CuMAr curated datasets and MANGO pretrained model weights may be provided upon direct request to [p.gurevich@ligandpro.ru](mailto:p.gurevich@ligandpro.ru).
+Open-benchmark pretrained MANGO priors (GuacaMol and MOSES, weights-only) and matching ChEMBL 33 tokenizers are publicly available on Zenodo at [https://doi.org/10.5281/zenodo.25414407](https://doi.org/10.5281/zenodo.25414407) (CC BY-SA 4.0).
+
+Pre-built CuMAr curated datasets and CuMAr-trained MANGO priors (2M, 10M, and 50M) are excluded from the public Zenodo release due to ChemDiv licensing restrictions and may be provided upon direct request to [p.gurevich@ligandpro.ru](mailto:p.gurevich@ligandpro.ru), subject to the licensing and redistribution terms of the underlying sources.
 
 ## Citation
 
